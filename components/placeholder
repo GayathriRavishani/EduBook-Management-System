@@ -1,0 +1,386 @@
+<div id="subject-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="subject-modal-title">Add New Subject</h3>
+            <span class="close" id="subject-modal-close">&times;</span>
+        </div>
+        <form id="subject-form">
+            <div class="form-group">
+                <label>Subject Name</label>
+                <input type="text" id="subject-name" placeholder="e.g., Mathematics" required>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="subject-description" placeholder="Brief description of the subject..." rows="3"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" id="subject-cancel-btn">Cancel</button>
+                <button type="submit" class="btn-primary">Save Subject</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="student-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modal-title">Add New Student</h3>
+            <span class="close">&times;</span>
+        </div>
+        <form id="student-form">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="student-name" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Grade</label>
+                    <select id="student-grade" required>
+                        <option value="">Select Grade</option>
+                        <option value="9">Grade 9</option>
+                        <option value="10">Grade 10</option>
+                        <option value="11">Grade 11</option>
+                        <option value="12">Grade 12</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select id="student-gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" id="student-age" min="10" max="25" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="student-email" required>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" id="cancel-btn">Cancel</button>
+                <button type="submit" class="btn-primary">Save Student</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<section id="settings-section" class="content-section">
+    <div class="section-header">
+        <h2>Settings</h2>
+    </div>
+    <div class="settings-container">
+        <div class="settings-card">
+            <h3>Profile Settings</h3>
+            <form id="profile-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="profile-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="profile-email" required>
+                </div>
+                <button type="submit" class="btn-primary">Update Profile</button>
+            </form>
+        </div>
+        <div class="settings-card">
+            <h3>System Preferences</h3>
+            <div class="preference-item">
+                <label>
+                    <input type="checkbox" id="email-notifications">
+                    <span class="checkmark"></span>
+                    Email Notifications
+                </label>
+            </div>
+            <div class="preference-item">
+                <label>
+                    <input type="checkbox" id="auto-save">
+                    <span class="checkmark"></span>
+                    Auto-save Changes
+                </label>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="analytics-section" class="content-section"></section>
+
+<section id="marks-section" class="content-section"></section>
+
+<section id="enrollment-section" class="content-section"></section>
+
+<section id="grades-section" class="content-section">
+    <div class="section-header">
+        <h2>Grade Assignment</h2>
+    </div>
+    <div class="grade-assignment-controls">
+        <form id="grade-search-form" class="grade-search-form">
+            <div class="grade-search-container">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="grade-student-search" name="search" placeholder="Search students to assign grades..." class="grade-search-input">
+                    <button type="button" id="clear-grade-search" class="clear-search-btn" title="Clear search">✕</button>
+                </div>
+            </div>
+            <div class="grade-filter-controls">
+                <select id="grade-class-filter" name="grade" class="grade-filter-select">
+                    <option value="">All Grades</option>
+                    <option value="9">Grade 9</option>
+                    <option value="10">Grade 10</option>
+                    <option value="11">Grade 11</option>
+                    <option value="12">Grade 12</option>
+                </select>
+                <select id="grade-gender-filter" name="gender" class="grade-filter-select">
+                    <option value="">All Genders</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+            <div class="grade-search-actions">
+                <button type="submit" class="btn-primary grade-search-submit-btn"><span>🎯</span>Find Students</button>
+                <button type="button" id="reset-grade-filters" class="btn-secondary grade-reset-btn"><span>🔄</span>Reset</button>
+            </div>
+        </form>
+    </div>
+    <div class="grade-results-info" id="grade-results-info">
+        <span id="grade-search-count">Select a grade to view students</span>
+    </div>
+    <div class="grades-container">
+        <div class="students-list" id="grade-students-list"></div>
+    </div>
+</section>
+
+<section id="subjects-section" class="content-section">
+    <div class="section-header">
+        <h2>Subject Management</h2>
+        <button class="btn-primary" id="add-subject-btn">Add New Subject</button>
+    </div>
+    <div class="subjects-grid" id="subjects-grid"></div>
+</section>
+
+<section id="students-section" class="content-section">
+    <div class="section-header">
+        <h2>Student Management</h2>
+        <button class="btn-primary" id="add-student-btn">Add New Student</button>
+    </div>
+    <div class="student-controls">
+        <form id="student-search-form" class="student-search-form">
+            <div class="student-search-container">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="student-search" name="search" placeholder="Search students by name, email, grade..." class="student-search-input">
+                    <button type="button" id="clear-search" class="clear-search-btn" title="Clear search">✕</button>
+                </div>
+            </div>
+            <div class="student-filters">
+                <select id="student-grade-filter" name="grade" class="filter-select">
+                    <option value="">All Grades</option>
+                    <option value="9">Grade 9</option>
+                    <option value="10">Grade 10</option>
+                    <option value="11">Grade 11</option>
+                    <option value="12">Grade 12</option>
+                </select>
+                <select id="student-gender-filter" name="gender" class="filter-select">
+                    <option value="">All Genders</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+            <div class="search-actions">
+                <button type="submit" class="btn-primary search-submit-btn"><span>🔍</span>Search Students</button>
+                <button type="button" id="reset-student-search" class="btn-secondary"><span>🔄</span>Reset</button>
+            </div>
+        </form>
+    </div>
+    <div class="search-results-info" id="search-results-info">
+        <span id="search-count">Showing all students</span>
+    </div>
+    <div class="table-container">
+        <table class="data-table" id="students-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Grade</th>
+                    <th>Gender</th>
+                    <th>Age</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="students-tbody"></tbody>
+        </table>
+    </div>
+</section>
+
+<section id="dashboard-section" class="content-section active">
+    <div class="welcome-section">
+        <h2 id="welcome-message">Welcome back, Jack!</h2>
+        <p>Here's what's happening with your students today.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card students">
+            <div class="stat-info">
+                <h3>Total Students</h3>
+                <p class="stat-number" id="total-students">248</p>
+                <span class="stat-label">Active Enrollments</span>
+            </div>
+        </div>
+        <div class="stat-card boys">
+            <div class="stat-info">
+                <h3>Male Students</h3>
+                <p class="stat-number" id="total-boys">142</p>
+                <span class="stat-label">57.3% of total</span>
+            </div>
+        </div>
+        <div class="stat-card girls">
+            <div class="stat-info">
+                <h3>Female Students</h3>
+                <p class="stat-number" id="total-girls">106</p>
+                <span class="stat-label">42.7% of total</span>
+            </div>
+        </div>
+        <div class="stat-card subjects">
+            <div class="stat-info">
+                <h3>Active Subjects</h3>
+                <p class="stat-number" id="total-subjects">12</p>
+                <span class="stat-label">Current semester</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Students by Grade</h3>
+                <select id="chart-view-toggle">
+                    <option value="count">Student Count</option>
+                    <option value="percentage">Percentage</option>
+                </select>
+            </div>
+            <div class="chart-content">
+                <div class="bar-chart" id="students-bar-chart"></div>
+            </div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Recent Activity</h3>
+            </div>
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="activity-icon">📝</div>
+                    <div class="activity-content">
+                        <p><strong>Math Quiz</strong> submitted by 25 students</p>
+                        <span class="activity-time">2 hours ago</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">👤</div>
+                    <div class="activity-content">
+                        <p><strong>New student</strong> enrolled in Class 10</p>
+                        <span class="activity-time">4 hours ago</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">📊</div>
+                    <div class="activity-content">
+                        <p><strong>Monthly report</strong> generated</p>
+                        <span class="activity-time">1 day ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<header class="header">
+    <div class="header-left">
+        <h1 id="page-title">Dashboard</h1>
+    </div>
+    <div class="header-right">
+        <div class="search-box">
+            <input type="text" placeholder="Search..." id="search-input">
+        </div>
+        <div class="user-profile">
+            <div class="profile-avatar">
+                <span id="teacher-initials">JS</span>
+            </div>
+            <div class="user-info">
+                <span class="user-name" id="teacher-name">Jack Snyder</span>
+                <span class="user-role">Teacher</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<nav class="sidebar">
+    <div class="logo">
+        <div class="logo-icon">SM</div>
+        <span>School Manager</span>
+    </div>
+    
+    <ul class="nav-menu">
+        <li class="nav-item active">
+            <a href="#" data-section="dashboard" class="nav-link">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" data-section="students" class="nav-link">
+                <span class="nav-icon">👨‍🎓</span>
+                <span class="nav-text">Students</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" data-section="subjects" class="nav-link">
+                <span class="nav-icon">📚</span>
+                <span class="nav-text">Subjects</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" data-section="grades" class="nav-link">
+                <span class="nav-icon">🎯</span>
+                <span class="nav-text">Grades</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" data-section="enrollment" class="nav-link">
+                <span class="nav-icon">📝</span>
+                <span class="nav-text">Enrollment</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" data-section="marks" class="nav-link">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Marks</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" data-section="analytics" class="nav-link">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Analytics</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" data-section="settings" class="nav-link">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Settings</span>
+            </a>
+        </li>
+        <li class="nav-item logout">
+            <a href="#" id="logout-btn" class="nav-link">
+                <span class="nav-icon">🚪</span>
+                <span class="nav-text">Log out</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+
+

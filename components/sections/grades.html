@@ -1,0 +1,45 @@
+<section id="grades-section" class="content-section">
+    <div class="section-header">
+        <h2>Grade Assignment</h2>
+    </div>
+    <div class="grade-assignment-controls">
+        <form id="grade-search-form" class="grade-search-form">
+            <div class="grade-search-container">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="grade-student-search" name="search" placeholder="Search students to assign grades..." class="grade-search-input">
+                    <button type="button" id="clear-grade-search" class="clear-search-btn" title="Clear search">✕</button>
+                </div>
+            </div>
+            <div class="grade-filter-controls">
+                <select id="grade-class-filter" name="grade" class="grade-filter-select">
+                    <option value="">All Grades</option>
+                    <option value="9">Grade 9</option>
+                    <option value="10">Grade 10</option>
+                    <option value="11">Grade 11</option>
+                    <option value="12">Grade 12</option>
+                </select>
+                <select id="grade-gender-filter" name="gender" class="grade-filter-select">
+                    <option value="">All Genders</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+            <div class="grade-search-actions">
+                <button type="submit" class="btn-primary grade-search-submit-btn"><span>🎯</span>Find Students</button>
+                <button type="button" id="reset-grade-filters" class="btn-secondary grade-reset-btn"><span>🔄</span>Reset</button>
+            </div>
+        </form>
+    </div>
+    <div class="grade-results-info" id="grade-results-info">
+        <span id="grade-search-count">Select a grade to view students</span>
+    </div>
+    <div class="grades-container">
+        <div class="students-list" id="grade-students-list"></div>
+    </div>
+</section>
+
+
+
+
+

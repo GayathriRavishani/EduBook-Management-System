@@ -1,0 +1,60 @@
+<section id="dashboard-section" class="content-section active">
+    <div class="welcome-section">
+        <h2 id="welcome-message">Welcome back!</h2>
+        <p>Here's what's happening with your students today.</p>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card students">
+            <div class="stat-info">
+                <h3>Total Students</h3>
+                <p class="stat-number" id="total-students">0</p>
+                <span class="stat-label">Active Enrollments</span>
+            </div>
+        </div>
+        <div class="stat-card boys">
+            <div class="stat-info">
+                <h3>Male Students</h3>
+                <p class="stat-number" id="total-boys">0</p>
+                <span class="stat-label">0% of total</span>
+            </div>
+        </div>
+        <div class="stat-card girls">
+            <div class="stat-info">
+                <h3>Female Students</h3>
+                <p class="stat-number" id="total-girls">0</p>
+                <span class="stat-label">0% of total</span>
+            </div>
+        </div>
+        <div class="stat-card subjects">
+            <div class="stat-info">
+                <h3>Active Subjects</h3>
+                <p class="stat-number" id="total-subjects">0</p>
+                <span class="stat-label">Current semester</span>
+            </div>
+        </div>
+    </div>
+    <div class="charts-grid">
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Students by Grade</h3>
+                <select id="chart-view-toggle">
+                    <option value="count">Student Count</option>
+                    <option value="percentage">Percentage</option>
+                </select>
+            </div>
+            <div class="chart-content">
+                <div class="bar-chart" id="students-bar-chart"></div>
+            </div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Average Marks by Subject</h3>
+            </div>
+            <div class="chart-content">
+                <div id="avg-marks-by-subject"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+

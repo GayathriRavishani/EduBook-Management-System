@@ -1,0 +1,58 @@
+<section id="students-section" class="content-section">
+    <div class="section-header">
+        <h2>Student Management</h2>
+        <button class="btn-primary" id="add-student-btn">Add New Student</button>
+    </div>
+    <div class="student-controls">
+        <form id="student-search-form" class="student-search-form">
+            <div class="student-search-container">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="student-search" name="search" placeholder="Search students by name, email, grade..." class="student-search-input">
+                    <button type="button" id="clear-search" class="clear-search-btn" title="Clear search">✕</button>
+                </div>
+            </div>
+            <div class="student-filters">
+                <select id="student-grade-filter" name="grade" class="filter-select">
+                    <option value="">All Grades</option>
+                    <option value="9">Grade 9</option>
+                    <option value="10">Grade 10</option>
+                    <option value="11">Grade 11</option>
+                    <option value="12">Grade 12</option>
+                </select>
+                <select id="student-gender-filter" name="gender" class="filter-select">
+                    <option value="">All Genders</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+            <div class="search-actions">
+                <button type="submit" class="btn-primary search-submit-btn"><span>🔍</span>Search Students</button>
+                <button type="button" id="reset-student-search" class="btn-secondary"><span>🔄</span>Reset</button>
+            </div>
+        </form>
+    </div>
+    <div class="search-results-info" id="search-results-info">
+        <span id="search-count">Showing all students</span>
+    </div>
+    <div class="table-container">
+        <table class="data-table" id="students-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Grade</th>
+                    <th>Gender</th>
+                    <th>Age</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="students-tbody"></tbody>
+        </table>
+    </div>
+</section>
+
+
+
+
+

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - EduBook</title>
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Login Section -->
+        <div id="admin-login" class="auth-container">
+            <div class="auth-left">
+                <div class="logo">
+                    <div class="logo-icon">🛡️</div>
+                    <span>Admin Portal</span>
+                </div>
+                <div class="welcome-content">
+                    <div class="illustration">
+                        <div class="admin-shield">
+                            <div class="shield-icon">🛡️</div>
+                            <div class="security-rings">
+                                <div class="ring ring-1"></div>
+                                <div class="ring ring-2"></div>
+                                <div class="ring ring-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h1>Admin Access</h1>
+                    <p>Secure login for administrators. Monitor and manage the school management system.</p>
+                </div>
+            </div>
+            
+            <div class="auth-right">
+                <div class="auth-form">
+                    <h2>Admin Login</h2>
+                    <p class="form-subtitle">
+                        <span>Authorized personnel only</span>
+                    </p>
+                    <p class="form-note">Secure access to administrative functions.</p>
+                    <p style="margin-top:8px"><a href="../index.php" style="color:#2563eb; text-decoration:none">← Back to Teacher Login</a></p>
+                    
+                    <form id="admin-login-form">
+                        <div class="input-group">
+                            <input type="text" id="admin-username" placeholder="Username" required>
+                            <span class="input-icon">👤</span>
+                        </div>
+                        
+                        <div class="input-group">
+                            <input type="password" id="admin-password" placeholder="Password" required>
+                            <span class="input-icon">🔒</span>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Access Admin Panel</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-dashboard" class="admin-dashboard" style="display: none;">
+            <nav class="admin-sidebar">
+                <div class="logo">
+                    <div class="logo-icon">🛡️</div>
+                    <span>Admin Panel</span>
+                </div>
+                
+                <ul class="admin-nav">
+                    <li class="nav-item active">
+                        <a href="#" data-section="teachers" class="nav-link">
+                            <span class="nav-icon">👨‍🏫</span>
+                            <span class="nav-text">Teacher Approvals</span>
+                            <span class="notification-count" id="pending-count">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" data-section="overview" class="nav-link">
+                            <span class="nav-icon">📊</span>
+                            <span class="nav-text">System Overview</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" data-section="settings" class="nav-link">
+                            <span class="nav-icon">⚙️</span>
+                            <span class="nav-text">Settings</span>
+                        </a>
+                    </li>
+                    <li class="nav-item logout">
+                        <a href="#" id="admin-logout" class="nav-link">
+                            <span class="nav-icon">🚪</span>
+                            <span class="nav-text">Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="admin-main">
+                <header class="admin-header">
+                    <h1 id="admin-page-title">Teacher Approvals</h1>
+                    <div class="admin-user">
+                        <span class="admin-username">Administrator</span>
+                        <div class="admin-avatar">👤</div>
+                    </div>
+                </header>
+
+                <div class="admin-content">
+                    <!-- Teacher Approvals Section -->
+                    <section id="teachers-section" class="admin-section active">
+                        <div class="section-header">
+                            <h2>Pending Teacher Approvals</h2>
+                            <div class="header-stats">
+                                <span class="stat-badge">
+                                    <span id="pending-teachers-count">0</span> Pending
+                                </span>
+                                <span class="stat-badge">
+                                    <span id="approved-teachers-count">0</span> Approved
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="teachers-grid">
+                            <div class="teachers-column">
+                                <h3>Pending Approval</h3>
+                                <div id="pending-teachers" class="teachers-list">
+                                    <!-- Dynamic content -->
+                                </div>
+                            </div>
+                            
+                            <div class="teachers-column">
+                                <h3>Approved Teachers</h3>
+                                <div id="approved-teachers" class="teachers-list">
+                                    <!-- Dynamic content -->
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- System Overview Section -->
+                    <section id="overview-section" class="admin-section">
+                        <div class="overview-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon">👨‍🏫</div>
+                                <div class="stat-info">
+                                    <h3>Total Teachers</h3>
+                                    <p class="stat-number" id="total-teachers">0</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">👥</div>
+                                <div class="stat-info">
+                                    <h3>Total Students</h3>
+                                    <p class="stat-number" id="overview-total-students">0</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📚</div>
+                                <div class="stat-info">
+                                    <h3>Subjects</h3>
+                                    <p class="stat-number" id="overview-total-subjects">0</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="system-logs">
+                            <h3>Recent Activity</h3>
+                            <div class="logs-container" id="system-logs">
+                                <!-- Dynamic logs -->
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Settings Section -->
+                    <section id="settings-section" class="admin-section">
+                        <div class="settings-form">
+                            <h3>System Settings</h3>
+                            <form id="settings-form">
+                                <div class="form-group">
+                                    <label>School Name</label>
+                                    <input type="text" id="school-name" placeholder="Enter school name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Admin Email</label>
+                                    <input type="email" id="admin-email" placeholder="Enter admin email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Academic Year</label>
+                                    <input type="text" id="academic-year" placeholder="e.g., 2024-2025" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Auto-approve Teachers</label>
+                                    <input type="checkbox" id="auto-approve">
+                                    <span class="checkbox-label">Automatically approve new teacher registrations</span>
+                                </div>
+                                <button type="submit" class="btn-primary">Save Settings</button>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
